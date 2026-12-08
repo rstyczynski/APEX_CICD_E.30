@@ -79,7 +79,7 @@ jobs:
           git diff --stat "$BASE_SHA" HEAD
           git log --reverse --format='%H %s%n%b' "$BASE_SHA..$HEAD_SHA"
           git branch -f receiving-base "$BASE_SHA"
-          git switch -c "$HEAD_REF"
+          git switch -c native-review-candidate
       - name: Install qualified SQLcl
         env:
           SQLCL_URL: https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-25.4.1.022.0618.zip
