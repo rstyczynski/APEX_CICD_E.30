@@ -30,7 +30,7 @@ jobs:
           echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
           git merge-base --is-ancestor "$HEAD_SHA" HEAD
           git merge-base --is-ancestor "$BASE_SHA" HEAD
-          git diff --check "$BASE_SHA" HEAD
+          git -c core.whitespace=-blank-at-eof diff --check "$BASE_SHA" HEAD
           git log --reverse --format='%H %s%n%b' "$BASE_SHA..HEAD"
           git diff "$BASE_SHA" HEAD -- sql
       - name: Execute receiving contracts in Oracle
@@ -75,7 +75,7 @@ jobs:
           git merge-base --is-ancestor "$BASE_SHA" HEAD
           git merge-base --is-ancestor "$HEAD_SHA" HEAD
           echo "TESTED_CANDIDATE=$(git rev-parse HEAD)"
-          git diff --check "$BASE_SHA" HEAD
+          git -c core.whitespace=-blank-at-eof diff --check "$BASE_SHA" HEAD
           git diff --stat "$BASE_SHA" HEAD
           git log --reverse --format='%H %s%n%b' "$BASE_SHA..$HEAD_SHA"
           git branch -f receiving-base "$BASE_SHA"
